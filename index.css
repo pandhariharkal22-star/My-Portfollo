@@ -1,0 +1,260 @@
+/* ======================== */
+/* 🌍 GLOBAL RESET & BASE   */
+/* ======================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* ✅ Smooth scroll globally */
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden; /* ✅ No horizontal scroll */
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;  /* ✅ All images responsive */
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ============================= */
+/* 🌑 DARK MODE (body.dark)      */
+/* ============================= */
+body.dark {
+  background-color: #0f0f1a;
+  color: #e0e0e0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================= */
+/* ☀️ LIGHT MODE (body.light)    */
+/* ============================= */
+body.light {
+  background-color: #f0f4f8;
+  color: #1a1a2e;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.light .navbar {
+  background: linear-gradient(135deg, #dce8f7, #b0c8f5);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+body.light .navbar .logo-text,
+body.light .nav-links li {
+  color: #1a1a2e;
+}
+
+body.light .nav-links li:hover {
+  color: #3a0ca3;
+}
+
+body.light .hamburger span {
+  background: #1a1a2e;
+}
+
+body.light .nav-links {
+  background: linear-gradient(135deg, #dce8f7, #b0c8f5);
+}
+
+body.light h1,
+body.light h2,
+body.light h3,
+body.light p {
+  color: #1a1a2e;
+}
+
+body.light .project-card,
+body.light .section {
+  background: #ffffff;
+  color: #1a1a2e;
+  border-color: #dce3ef;
+}
+
+body.light .footer,
+body.light .footer-content {
+  background: #dce8f7;
+  color: #1a1a2e;
+}
+
+body.light .contact-container {
+  background: #ffffff;
+  color: #1a1a2e;
+}
+
+body.light .contact-right input,
+body.light .contact-right textarea {
+  background: #f0f4f8;
+  color: #1a1a2e;
+  border-color: #b0c8f5;
+}
+
+body.light .chatbot-popup {
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+body.light .chat-body {
+  background: #f5f7fa;
+}
+
+/* ============================ */
+/* 📱 GLOBAL MOBILE RESPONSIVE  */
+/* ============================ */
+@media (max-width: 768px) {
+
+  /* Hero section */
+  .hero {
+    flex-direction: column !important;
+    height: auto !important;
+    text-align: center;
+  }
+
+  .hero-left {
+    width: 100% !important;
+    padding: 60px 20px !important;
+    clip-path: none !important; /* Remove slant on mobile */
+  }
+
+  .hero-left h1 {
+    font-size: 32px !important;
+  }
+
+  .hero-left h3 {
+    font-size: 16px !important;
+  }
+
+  .hero-right {
+    width: 100% !important;
+    padding: 20px;
+  }
+
+  .img-wrapper {
+    width: 200px !important;
+    height: 200px !important;
+    margin: 0 auto;
+  }
+
+  .pandhari {
+    width: 180px !important;
+  }
+
+  .icons {
+    justify-content: center;
+  }
+
+  /* About/section */
+  .about-container {
+    padding: 20px !important;
+  }
+
+  .section {
+    padding: 16px !important;
+  }
+
+  /* Projects grid */
+  .projects-page {
+    padding: 30px 20px !important;
+  }
+
+  .projects-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .projects-header h1 {
+    font-size: 26px !important;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr !important; /* Single column on mobile */
+  }
+
+  /* Contact */
+  .contact-container {
+    flex-direction: column !important;
+    height: auto !important;
+  }
+
+  .contact-left {
+    width: 100% !important;
+    height: 200px !important;
+  }
+
+  .contact-right {
+    width: 100% !important;
+    padding: 30px 20px !important;
+  }
+
+  /* Footer */
+  .footer {
+    height: auto !important;
+    padding: 40px 20px !important;
+  }
+
+  .footer-content {
+    flex-direction: column !important;
+    gap: 20px !important;
+    text-align: center !important;
+  }
+
+  /* Sidebar on mobile */
+  .sidebar {
+    width: 100% !important;
+  }
+
+  /* Chatbot popup */
+  .chatbot-popup {
+    width: calc(100vw - 20px) !important;
+    right: 10px !important;
+    left: 10px !important;
+  }
+}
+
+/* ========================= */
+/* 📟 TABLET (769px–1024px)  */
+/* ========================= */
+@media (max-width: 1024px) and (min-width: 769px) {
+
+  .hero-left {
+    padding: 60px 40px !important;
+  }
+
+  .hero-left h1 {
+    font-size: 38px !important;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .contact-container {
+    flex-direction: column !important;
+    height: auto !important;
+  }
+
+  .contact-left {
+    width: 100% !important;
+    height: 250px !important;
+  }
+
+  .contact-right {
+    width: 100% !important;
+  }
+
+  .sidebar {
+    width: 320px !important;
+  }
+}

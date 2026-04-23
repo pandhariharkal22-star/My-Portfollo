@@ -1,0 +1,378 @@
+/* ============================================================ */
+/* TECTONIC STONE — GLOBAL DESIGN TOKENS (Digital Geology)      */
+/* ============================================================ */
+:root {
+  --obsidian: #050505;
+  --basalt: #1A1C1E;
+  --granite: #2D3033;
+  --ash-white: #E0E0E0;
+  --magma: #FF4800;
+  --gilded-gold: #D4AF37;
+  --tectonic-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --engraved: -1px -1px 1px rgba(255, 255, 255, 0.1), 1px 1px 1px rgba(0, 0, 0, 0.8);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important; /* Stone has no rounded corners */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  background: var(--obsidian);
+  color: var(--ash-white);
+  cursor: crosshair;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Instrument Serif', serif;
+  text-shadow: var(--engraved);
+}
+
+/* ============================================================ */
+/* HERO SECTION — MAGMA CORE                                    */
+/* ============================================================ */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 140px 8% 80px;
+  background: radial-gradient(circle at 80% 20%, rgba(255, 72, 0, 0.1), transparent 50%);
+  min-height: 90vh;
+  gap: 40px;
+}
+
+.hero-left {
+  flex: 1;
+  max-width: 700px;
+  z-index: 2;
+  animation: monolithRise 1.5s var(--tectonic-ease);
+}
+
+@keyframes monolithRise {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-left h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 6px;
+  color: var(--gilded-gold);
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  font-weight: 900;
+}
+
+.hero-left h1 {
+  font-size: 5.5rem;
+  font-style: italic;
+  line-height: 0.9;
+  color: var(--ash-white);
+  margin-bottom: 25px;
+}
+
+.hero-left p {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #a0a0a0;
+  max-width: 520px;
+  margin-bottom: 40px;
+  border-left: 2px solid var(--magma);
+  padding-left: 25px;
+}
+
+/* SOCIAL ICONS — GRANITE PLATES */
+.icons {
+  display: flex;
+  gap: 20px;
+  margin: 40px 0;
+}
+
+.icons a {
+  text-decoration: none;
+}
+
+.icons i {
+  width: 50px;
+  height: 50px;
+  background: var(--basalt);
+  border: 1px solid var(--granite);
+  color: var(--ash-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.5s var(--tectonic-ease);
+}
+
+.icons a:hover i {
+  background: var(--magma);
+  border-color: var(--magma);
+  color: #fff;
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 10px 20px rgba(255, 72, 0, 0.3);
+}
+
+/* HIRE ME — MAGMA BUTTON */
+.hire-btn {
+  background: var(--basalt);
+  color: var(--ash-white);
+  border: 1px solid var(--magma);
+  padding: 18px 50px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: all 0.6s var(--tectonic-ease);
+  box-shadow: 8px 8px 0px rgba(255, 72, 0, 0.1);
+}
+
+.hire-btn:hover {
+  background: var(--magma);
+  color: #fff;
+  transform: translate(-4px, -4px);
+  box-shadow: 15px 15px 0px rgba(255, 72, 0, 0.4);
+}
+
+/* IMAGE CONTAINER — THE BASALT BEZEL */
+.img-container {
+  width: 420px;
+  height: 420px;
+  background: var(--basalt);
+  border: 4px solid var(--obsidian);
+  position: relative;
+  box-shadow: 30px 30px 0px var(--obsidian);
+  transition: all 0.8s var(--tectonic-ease);
+  animation: stoneSlide 1.5s var(--tectonic-ease) 0.3s forwards;
+  opacity: 0;
+  transform: translateX(50px);
+}
+
+@keyframes stoneSlide {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.img-container::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border: 1px solid rgba(255, 72, 0, 0.2);
+  z-index: -1;
+}
+
+.img-container::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 50px;
+  height: 50px;
+  border-top: 4px solid var(--magma);
+  border-right: 4px solid var(--magma);
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.4) contrast(1.1);
+  transition: all 0.8s var(--tectonic-ease);
+}
+
+.img-container:hover {
+  transform: translate(-15px, -15px);
+  box-shadow: 45px 45px 0px var(--magma);
+}
+
+.img-container:hover .profile-img {
+  filter: grayscale(0) contrast(1);
+}
+
+/* ============================================================ */
+/* INFINITE TECTONIC TICKER (Digital Marquee)                   */
+/* ============================================================ */
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  background: var(--obsidian);
+  border-top: 1px solid var(--granite);
+  border-bottom: 2px solid var(--magma);
+  padding: 25px 0;
+  margin: 60px 0;
+  transform: skewY(-1deg);
+}
+
+.ticker {
+  display: flex;
+  white-space: nowrap;
+  animation: tectonicScroll 30s linear infinite;
+}
+
+.ticker__item {
+  display: inline-block;
+  padding: 0 50px;
+  font-family: 'Instrument Serif', serif;
+  font-size: 2.5rem;
+  font-style: italic;
+  color: var(--ash-white);
+  text-shadow: var(--engraved);
+  letter-spacing: 2px;
+  opacity: 0.8;
+  position: relative;
+}
+
+.ticker__item::after {
+  content: '•';
+  position: absolute;
+  right: -8px;
+  color: var(--magma);
+  font-size: 1.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@keyframes tectonicScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ticker-wrap:hover .ticker {
+  animation-play-state: paused;
+}
+
+/* ============================================================ */
+/* ABOUT SECTIONS — MONOLITH PLATES                            */
+/* ============================================================ */
+.about-container {
+  padding: 100px 8%;
+  background: var(--obsidian);
+}
+
+.section {
+  background: var(--basalt);
+  border: 1px solid var(--granite);
+  padding: 70px;
+  margin-bottom: 80px;
+  position: relative;
+  /* Chamfer Edge Effect */
+  clip-path: polygon(
+    0 0, 
+    calc(100% - 50px) 0, 
+    100% 50px, 
+    100% 100%, 
+    50px 100%, 
+    0 calc(100% - 50px)
+  );
+  transition: all 0.8s var(--tectonic-ease);
+}
+
+.section:hover {
+  transform: translateY(-15px);
+  border-color: var(--gilded-gold);
+}
+
+.section-title {
+  color: var(--gilded-gold);
+  font-size: 0.75rem;
+  letter-spacing: 6px;
+  margin-bottom: 50px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--granite);
+  text-transform: uppercase;
+}
+
+.highlight {
+  color: var(--magma);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Skills Tags */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.skills span {
+  background: var(--granite);
+  padding: 12px 25px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.4s var(--tectonic-ease);
+}
+
+.skills span:hover {
+  background: var(--magma);
+  color: #fff;
+  transform: scale(1.1);
+}
+
+/* Projects Table */
+.project-card {
+  background: var(--obsidian);
+  border: 1px solid var(--granite);
+  padding: 40px;
+  margin-bottom: 30px;
+  border-left: 8px solid var(--magma);
+  transition: all 0.5s var(--tectonic-ease);
+}
+
+.project-card:hover {
+  transform: translateX(15px);
+}
+
+.project-card h4 {
+  color: var(--gilded-gold);
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+}
+
+.project-card h2 {
+  font-size: 1.8rem;
+  margin: 15px 0;
+}
+
+/* ============================================================ */
+/* RESPONSIVE DESIGN                                            */
+/* ============================================================ */
+@media (max-width: 1024px) {
+  .hero-left h1 { font-size: 4rem; }
+  .img-container { width: 350px; height: 350px; }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    padding-top: 120px;
+    text-align: center;
+  }
+
+  .hero-left h1 { font-size: 3rem; }
+  
+  .hero-left p {
+    margin: 0 auto 40px;
+    border-left: none;
+    border-top: 2px solid var(--magma);
+    padding: 25px 0 0;
+  }
+
+  .icons { justify-content: center; }
+
+  .img-container {
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+    box-shadow: 15px 15px 0px var(--obsidian);
+  }
+
+  .section { padding: 40px 25px; }
+}

@@ -1,0 +1,312 @@
+/* ============================================================ */
+/* TECTONIC STONE — SKILLS PAGE (Obsidian Minimalism)           */
+/* ============================================================ */
+
+/* MAIN MONOLITH */
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 100px auto 40px;
+  background: var(--basalt);
+  border: 1px solid var(--granite);
+  box-shadow: 15px 15px 0px var(--obsidian);
+  animation: monolithRise 1.2s var(--tectonic-ease);
+}
+
+.mineral-sub-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: rgba(224, 224, 224, 0.4);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  margin-top: 20px;
+}
+
+/* SKILL GRID — FLEX WRAP FIX */
+.skill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+/* LEFT PLATE — BASALT MINE */
+.left {
+  width: 35%;
+  min-width: 300px;
+  background: var(--granite);
+  color: var(--ash-white);
+  padding: 50px 40px;
+  border-right: 2px solid var(--magma);
+  position: relative;
+}
+
+/* PHOTO RING — OBSIDIAN CORE */
+.photo-ring {
+  width: 90px;
+  height: 90px;
+  background: var(--obsidian);
+  border: 4px solid var(--granite);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 10px 10px 0px var(--magma);
+  margin-bottom: 30px;
+}
+
+.photo-ring h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 2.2rem;
+  color: var(--ash-white);
+  text-shadow: var(--engraved);
+}
+
+/* NAME & ROLE */
+.l-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.8rem;
+  font-style: italic;
+  text-shadow: var(--engraved);
+  margin-bottom: 15px;
+  line-height: 1.1;
+  color: var(--ash-white);
+}
+
+.l-role {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gilded-gold);
+  margin-bottom: 30px;
+}
+
+/* CONTACT & ICONS */
+.l-sh {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ash-white);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--magma);
+  display: inline-block;
+}
+
+.c-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.c-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.c-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--magma);
+  stroke: var(--magma);
+  stroke-width: 0.5px;
+}
+
+.c-text {
+  font-size: 0.82rem;
+  color: var(--ash-white);
+  opacity: 0.7;
+  word-break: break-all;
+}
+
+/* SKILLS — BEAUTIFUL MINERAL PLATES */
+.s-pill {
+  position: relative;
+  padding: 10px 22px;
+  background: var(--obsidian);
+  color: var(--ash-white);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: 1px solid rgba(255, 72, 0, 0.3);
+  /* Chamfered Tectonic Cut */
+  clip-path: polygon(
+    10% 0, 100% 0, 
+    100% 70%, 90% 100%, 
+    0 100%, 0 30%
+  );
+  transition: all 0.5s var(--tectonic-ease);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 72, 0, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.5s var(--tectonic-ease);
+}
+
+.s-pill:hover {
+  color: #fff;
+  transform: translateY(-5px) scale(1.05);
+  border-color: var(--magma);
+  box-shadow: 
+    0 10px 20px rgba(0, 0, 0, 0.5),
+    0 0 15px rgba(255, 72, 0, 0.3);
+}
+
+.s-pill:hover::before {
+  opacity: 1;
+}
+
+/* React-specific tint */
+.s-pill.react {
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+.s-pill.react:hover {
+  border-color: var(--gilded-gold);
+  box-shadow: 
+    0 10px 20px rgba(0, 0, 0, 0.5),
+    0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+/* BARS — FLOWING MAGMA */
+.lang-row {
+  margin-bottom: 25px;
+}
+
+.lang-name {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  color: var(--ash-white);
+}
+
+.lang-bar {
+  height: 4px;
+  background: var(--obsidian);
+  width: 100%;
+}
+
+.lang-fill {
+  height: 100%;
+  background: var(--magma);
+  box-shadow: 0 0 15px rgba(255, 72, 0, 0.4);
+}
+
+/* STRENGTHS */
+.str-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+  color: var(--ash-white);
+  opacity: 0.8;
+}
+
+.str-dot {
+  width: 8px;
+  height: 2px;
+  background: var(--magma);
+}
+
+/* RIGHT PLATE — ASH PLAINS */
+.right {
+  width: 65%;
+  flex: 1;
+  background: var(--obsidian);
+  padding: 60px 50px;
+  color: var(--ash-white);
+}
+
+.r-sh {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.8rem;
+  font-style: italic;
+  color: var(--gilded-gold);
+  text-shadow: var(--engraved);
+  margin-bottom: 10px;
+}
+
+.r-line {
+  height: 1px;
+  background: var(--granite);
+  margin-bottom: 40px;
+}
+
+.summary-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #a0a0a0;
+  margin-bottom: 50px;
+}
+
+.proj-card {
+  background: var(--basalt);
+  padding: 35px;
+  border: 1px solid var(--granite);
+  margin-bottom: 30px;
+  border-left: 6px solid var(--magma);
+  transition: all 0.5s var(--tectonic-ease);
+}
+
+.proj-card:hover {
+  transform: translateX(10px);
+  border-left-color: var(--gilded-gold);
+}
+
+.proj-name {
+  font-size: 1.5rem;
+  font-family: 'Instrument Serif', serif;
+  margin: 10px 0;
+}
+
+.proj-tag {
+  background: var(--granite);
+  color: var(--ash-white);
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 5px 12px;
+  margin-right: 8px;
+}
+
+/* MOBILE REFINEMENT */
+@media (max-width: 768px) {
+  .card {
+    margin: 80px 15px 30px;
+    box-shadow: 8px 8px 0px var(--obsidian);
+  }
+  
+  .left {
+    width: 100%;
+    border-right: none;
+    border-bottom: 2px solid var(--magma);
+    padding: 50px 30px;
+  }
+
+  .right {
+    width: 100%;
+    padding: 50px 30px;
+  }
+}

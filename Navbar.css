@@ -1,0 +1,211 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8%;
+  height: 80px;
+  background: var(--obsidian);
+  border-bottom: 2px solid var(--magma); /* Fault line divider */
+  color: var(--ash-white);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.6s var(--tectonic-ease);
+}
+
+.navbar-scrolled {
+  height: 65px;
+  background: var(--basalt);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.logo-text {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.8rem;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: -1px;
+  color: var(--ash-white);
+  text-decoration: none;
+  text-shadow: var(--engraved);
+  transition: all 0.5s var(--tectonic-ease);
+}
+
+.logo-text:hover {
+  color: var(--gilded-gold);
+  transform: skewX(-5deg);
+}
+
+/* ================================ */
+/* NAV LINKS — MONOLITH STYLE       */
+/* ================================ */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  list-style: none;
+}
+
+.nav-links li {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: rgba(224, 224, 224, 0.5);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 10px 0;
+  transition: all 0.4s var(--tectonic-ease);
+  position: relative;
+}
+
+.nav-links li:hover {
+  color: var(--ash-white);
+}
+
+.nav-links li::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--magma);
+  transition: width 0.6s var(--tectonic-ease);
+}
+
+.nav-links li:hover::after {
+  width: 100%;
+}
+
+.nav-links a.active li {
+  color: var(--ash-white);
+}
+
+.nav-links a.active li::after {
+  width: 100%;
+}
+
+/* ================================ */
+/* RIGHT SIDE — MINERAL ACCENTS     */
+/* ================================ */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.notif-icon, .chatbot-icon {
+  font-size: 1.2rem;
+  color: var(--ash-white);
+  cursor: pointer;
+  transition: transform 0.5s var(--tectonic-ease);
+  opacity: 0.7;
+}
+
+.notif-icon:hover, .chatbot-icon:hover {
+  opacity: 1;
+  transform: translateY(-3px) scale(1.1);
+  color: var(--gilded-gold);
+}
+
+/* ================================ */
+/* 🍔 HAMBURGER — MINERAL TOGGLE    */
+/* ================================ */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  z-index: 1100;
+  transition: all 0.5s var(--tectonic-ease);
+}
+
+.hamburger span {
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--ash-white);
+  transition: all 0.5s var(--tectonic-ease);
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+  background: var(--magma);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+  background: var(--magma);
+}
+
+/* ================================ */
+/* 📱 MOBILE REFINEMENT             */
+/* ================================ */
+@media (max-width: 768px) {
+  .navbar {
+    height: 75px;
+    padding: 0 15px;
+    background: var(--obsidian);
+  }
+
+  .logo {
+    flex: 1;
+    z-index: 1200;
+  }
+
+  .logo-text {
+    font-size: 1.3rem;
+  }
+
+  .hamburger {
+    display: flex;
+    order: 3;
+    margin-left: 10px;
+  }
+
+  .nav-right {
+    order: 2;
+    gap: 15px;
+  }
+
+  /* Nav Links — Basalt Screen */
+  .nav-links {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--obsidian);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: all 0.6s var(--tectonic-ease);
+  }
+
+  .nav-links.nav-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-links li {
+    font-size: 1.4rem;
+    letter-spacing: 5px;
+  }
+}
